@@ -1,0 +1,15 @@
+# Software modules and tool configurations (intentionally minimal scaffold)
+plink1:
+  module: ""
+  version: ""
+  params:
+    memory: ""
+    threads: ""
+
+prsice:
+  bin: "bin/PRSice"
+  rscript: "bin/PRSice.R"
+
+r:
+  module: ""
+  version: ""

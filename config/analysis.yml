@@ -1,0 +1,17 @@
+# Analysis configuration (intentionally minimal scaffold)
+project_name: ""
+version: "0.1.0"
+results_dir: "results"
+
+# Primary inputs
+inputs:
+  genotypes_prefix: ""   # PLINK1 prefix (no .bed/.bim/.fam extension)
+  phenotypes: ""         # optional depending on steps
+  covariates: ""         # optional
+  pca: ""                # optional
+
+# Targets to run (filled later)
+targets: {}
+
+# Execution settings
+max_parallel_jobs: 1

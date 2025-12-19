@@ -1,0 +1,32 @@
+
+Submitted job 1 with external jobid 'Submitted batch job 3914687'.
+[Wed Dec 10 22:51:53 2025]
+Error in rule cojo_manhattan_plots:
+    jobid: 1
+    output: results/05_cojo/hisp_analysis_amr/plots/manhattan_plots.done
+    log: results/log/cojo_manhattan/hisp_analysis_amr.log (check log file(s) for error message)
+    shell:
+
+        mkdir -p results/log/cojo_manhattan
+        mkdir -p results/05_cojo/hisp_analysis_amr/plots
+
+        bash scripts/run_cojo_manhattan_plots.sh             --target-analysis hisp_analysis_amr             --cojo-dir results/05_cojo/hisp_analysis_amr             --loci-dir results/04_loci/hisp_analysis_amr             --output-dir results/05_cojo/hisp_analysis_amr/plots             --significance-threshold 5e-8             --genes-file resources/gene_locations.txt             --r-module R/4.4.1-mkl             > results/log/cojo_manhattan/hisp_analysis_amr.log 2>&1
+
+        status=$?
+        if [ $status -eq 0 ]; then
+            echo "COJO Manhattan plots completed for hisp_analysis_amr" > results/05_cojo/hisp_analysis_amr/plots/manhattan_plots.done
+            echo "Target analysis: hisp_analysis_amr" >> results/05_cojo/hisp_analysis_amr/plots/manhattan_plots.done
+            echo "Plots directory: results/05_cojo/hisp_analysis_amr/plots" >> results/05_cojo/hisp_analysis_amr/plots/manhattan_plots.done
+            echo "Timestamp: $(date)" >> results/05_cojo/hisp_analysis_amr/plots/manhattan_plots.done
+        else
+            exit $status
+        fi
+
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+    cluster_jobid: Submitted batch job 3914687
+
+Error executing rule cojo_manhattan_plots on cluster (jobid: 1, external: Submitted batch job 3914687, jobscript: /s/nath-lab/alsamman/____MyCodes____/FineMapHub/.snakemake/tmp.arb1ajfp/snakejob.cojo_manhattan_plots.1.sh). For error details see the cluster log and the log files of the involved rule(s).
+Cleanup job metadata.
+Cleanup failed jobs output files.
+Job failed, going on with independent jobs.
+
